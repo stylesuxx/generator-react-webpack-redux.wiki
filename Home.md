@@ -2,16 +2,38 @@ Welcome to the generator-react-webpack-redux wiki!
 
 ## Routing
 
-### react-redux-router
+### react-router
 From your freshly created project run:
 
-`npm install --save react-router-redux
+`npm install --save react-router`
 
-In your root reducer import reeact-router-redux and add it to the reducers:
+In index.js import Router, Route and browseHistory from `react-router` and set up your routes:
+```javascript
+import React from 'react';
+import { render } from 'react-dom';
+import { Provider } from 'react-redux';
+import { Router, Route, browserHistory } from 'react-router';
+import configureStore from './stores';
+import App from './containers/App';
 
-    import { combineReducers } from 'redux';
-    import { routerReducer } from 'react-router-redux';
-    const reducers = {
-      routing: routerReducer
-    };
-    module.exports = combineReducers(reducers);
+const store = configureStore();
+
+render(
+  <Provider store={store}>
+    <Router history={browserHistory}>
+      <Route path="/" component={App}>
+        <Route path="foo" component={App} />
+        <Route path="bar" component={App} />
+      </Route>
+    </Router>
+  </Provider>,
+  document.getElementById('app')
+);
+```
+
+You now have the following three routes:
+* /
+* /foo
+* /bar
+
+they will all load the main container.
